@@ -293,7 +293,7 @@ def generate_plots(df, model, prefix="VAL"):
     Generates Feature Importance, KDE, PR Curve, and Lift Chart.
     """
     print("\n" + "="*60)
-    print("STAGE 3: GENERATING PUBLICATION GRAPHS")
+    print("STAGE 3: GENERATING GRAPHS")
     print("="*60)
     
     # Fig 1: Feature Importance
@@ -529,13 +529,14 @@ def run_simplified_ledger(df, threshold, output_dir):
     
     if not ledger_df.empty:
         # Calculate Summary Stats for Console
-        avg_ret = ledger_df['Return_Pct'].mean()
-        win_rate = (ledger_df['Return_Pct'] > 0).mean() * 100
-        
-        print(f"\n--- Results for Thresh {threshold} ---")
+        Target = (ledger_df['Return_Pct'] >= 50).sum()
+        SL_hit= (ledger_df['Return_Pct'] <= -15).sum()
+        Positive_trade= (ledger_df['Return_Pct'] >= 0).sum()
+        print(f"\n--- Results for Threshold {threshold} ---")
         print(f"Total Trades: {len(ledger_df)}")
-        print(f"Avg Return:   {avg_ret:.2f}%")
-        print(f"Win Rate:     {win_rate:.2f}%")
+        print(f"Target Hit: {Target}")
+        print(f"SL_hit: {SL_hit}")
+        print(f"Trades with positive returns: {Positive_trade}")
         
         # Save to CSV
         file_name = f'Simplified_Ledger_Thresh_{threshold}.csv'
@@ -575,4 +576,5 @@ if __name__ == "__main__":
 
         run_simplified_ledger(df_val_results, threshold=SNIPER_THRESH, output_dir=OUTPUT_DIR)
         
-    print("\nFULL PIPELINE COMPLETE. READY FOR PUBLICATION.")
+
+    print("\nFULL PIPELINE COMPLETE.")
